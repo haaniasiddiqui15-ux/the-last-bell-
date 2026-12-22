@@ -1,2 +1,2 @@
-# the-last-bell-
-the last person horror game
+# the-last-bell
+a first-person horror adventure game 
