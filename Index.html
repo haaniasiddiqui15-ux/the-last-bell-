@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE LAST BELL</title>
+<style>
+body {
+  margin: 0;
+  background: #08090d;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+}
+#game {
+  padding: 25px;
+  min-height: 90vh;
+  background: radial-gradient(#252530,#050509);
+}
+h1 { color: #c62828; letter-spacing: 4px; }
+button {
+  background: #8b1111;
+  color: white;
+  border: 1px solid white;
+  padding: 15px;
+  margin: 8px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+#story { font-size: 18px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div id="game">
+<h1>THE LAST BELL</h1>
+<p>AN ABANDONED SCHOOL HORROR GAME</p>
+<div id="story">
+You are Daniel, a researcher exploring an abandoned school.
+<br><br>
+A bell rings somewhere inside.
+<br><br>
+What will you do?
+</div>
+<div id="choices">
+<button onclick="choose(1)">Enter the school</button>
+<button onclick="choose(2)">Check the security office</button>
+</div>
+</div>
+
+<script>
+let stage = 0;
+
+function choose(choice) {
+ const story = document.getElementById("story");
+ const buttons = document.getElementById("choices");
+
+ if(stage === 0) {
+   stage = 1;
+   story.innerHTML = "The doors slam shut behind you. A strange sound comes from the hallway. What will you investigate?";
+   buttons.innerHTML =
+   '<button onclick="choose(1)">Go upstairs</button>' +
+   '<button onclick="choose(2)">Enter the basement</button>';
+ }
+ else if(stage === 1 && choice === 1) {
+   stage = 2;
+   story.innerHTML = "You find a dusty laboratory. A notebook explains that something is living beneath the school.";
+   buttons.innerHTML = '<button onclick="choose(1)">Read the notebook</button>';
+ }
+ else if(stage === 1 && choice === 2) {
+   stage = 3;
+   story.innerHTML = "The basement is freezing. You hear footsteps behind you. Find a way out!";
+   buttons.innerHTML = '<button onclick="choose(1)">Run to the laboratory</button>';
+ }
+ else {
+   story.innerHTML = "You discover the monster's weakness and activate the containment system. The school goes silent. THE END.";
+   buttons.innerHTML = '<button onclick="location.reload()">Play Again</button>';
+ }
+}
+</script>
+</body>
+</html>
